@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0f1c" />
+    <title>AI System Boot Sequence</title>
+    <meta name="description" content="Cinematic AI system startup sequence for internal demo" />
+    <link rel="preload" href="/styles.css" as="style" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/script.js" as="script" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="bg-gradient"></div>
+      <div class="bg-grid"></div>
+      <div class="bg-vignette"></div>
+      <div class="bg-noise"></div>
+    </div>
+
+    <main id="app" class="app" aria-live="polite">
+      <!-- Phase 1: Countdown -->
+      <section id="countdown" class="countdown" role="status" aria-label="Countdown to system start">
+        <div class="countdown-cluster">
+          <div class="ring" aria-hidden="true">
+            <div class="ring-track"></div>
+            <div class="ring-fill" id="ringFill"></div>
+            <div class="ring-center"></div>
+          </div>
+          <div class="time">
+            <div class="label">T?</div>
+            <div class="value"><span id="timeText">00:00:10.0</span></div>
+            <div class="sub">AI-CORE LAUNCH</div>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="telemetry-item"><span>Power</span><b id="telePower">42%</b></div>
+          <div class="telemetry-item"><span>Temp</span><b id="teleTemp">19.7?C</b></div>
+          <div class="telemetry-item"><span>Flux</span><b id="teleFlux">0.002</b></div>
+          <div class="telemetry-item"><span>Entropy</span><b id="teleEntropy">0.73</b></div>
+        </div>
+      </section>
+
+      <!-- Phase 2: Boot Sequence -->
+      <section id="boot" class="boot hidden" aria-hidden="true" aria-label="Boot sequence">
+        <div class="scanlines" aria-hidden="true"></div>
+        <header class="boot-header">
+          <div class="badge">CLASSIFIED</div>
+          <div class="divider"></div>
+          <div class="hdr">ACCESS LEVEL OMEGA</div>
+        </header>
+
+        <div class="core" aria-hidden="true">
+          <div class="core-glow"></div>
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+          <div class="sweep"></div>
+        </div>
+
+        <div class="terminal" id="terminal" aria-live="polite" aria-atomic="false"></div>
+
+        <div class="online hidden" id="onlineBanner" role="status" aria-live="assertive">
+          <span class="online-label">SYSTEM</span>
+          <span class="online-value" data-glitch="ONLINE">ONLINE</span>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <style>
+        .hidden { display: none !important; }
+        .countdown { opacity: 1 !important; }
+      </style>
+      This experience requires JavaScript.
+    </noscript>
+
+    <script defer src="/script.js"></script>
+  </body>
+</html>
